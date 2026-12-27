@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { API_URL } from '../../config';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -37,7 +38,7 @@ export default function MyOrders() {
         };
 
         // 4. שליחת בקשת GET לשרת לנתיב שיצרנו במיוחד עבור ההזמנות של המשתמש
-        const { data } = await axios.get('http://localhost:5000/api/orders/myorders', config);
+        const { data } = await axios.get(`${API_URL}/orders/myorders`, config);
         
         // 5. שמירת הנתונים שחזרו (מערך ההזמנות) בתוך הסטייט שלנו
         setOrders(data);

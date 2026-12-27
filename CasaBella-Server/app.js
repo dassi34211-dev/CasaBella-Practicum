@@ -1,5 +1,6 @@
 // ייבוא ספריות הליבה של השרת
 const express = require('express'); // הספרייה הראשית ליצירת שרת ה-Node
+const path = require('path');
 const cors = require('cors'); // מאפשר ל-React (שיושב בפורט 3000) לדבר עם ה-Node (שיושב בפורט 5000)
 const dotenv = require('dotenv'); // מאפשר לקרוא נתונים רגישים מקובץ ה-.env
 const connectDB = require('./config/db'); // ייבוא פונקציית החיבור למסד הנתונים מונגו
@@ -45,6 +46,14 @@ app.use('/api/orders', orderRouter);
 
 app.use('/api/assistant', assistantRouter);
 
+
+// באתר שבאוויר השרת מגיש גם את צד הלקוח (React) אחרי build
+const clientDist = path.join(__dirname, '..', 'CasaBella-Client', 'dist');
+if (process.env.NODE_ENV === 'production') {
+    app.use(express.static(clientDist));
+    // כל כתובת שאינה API או תמונה מחזירה את האפליקציה, כדי שרענון עמוד יעבוד
+    app.get(/^\/(?!api\/|uploads\/).*/, (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+}
 
 // נתיב בדיקה כללי (Root) - כדי לוודא שהשרת באוויר
 app.get('/', (req, res) => {

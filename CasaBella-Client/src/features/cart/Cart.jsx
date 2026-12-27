@@ -1,5 +1,6 @@
 // ייבוא פונקציות מרידאקס: useSelector למשיכת נתונים, useDispatch לשיגור פעולות
 import { useSelector, useDispatch } from 'react-redux';
+import { SERVER_URL } from '../../config';
 // ייבוא פעולות העגלה מהסלייס שלנו
 import { addToCart, removeFromCart } from './cartSlice';
 // ייבוא רכיבי עיצוב מ-Material UI
@@ -57,7 +58,7 @@ export default function Cart() {
           <Box key={item._id} sx={{ display: 'flex', alignItems: 'center', mb: 3, gap: 2 }}>
             {/* הצגת תמונת המוצר מהשרת */}
             <img 
-              src={`http://localhost:5000/${item.image}`} 
+              src={`${SERVER_URL}/${item.image}`} 
               alt={item.name} 
               style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '10px' }} 
             />

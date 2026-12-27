@@ -1,9 +1,10 @@
 // ייבוא הפונקציות מרידאקס וספריית אקסיוס לתקשורת מול השרת
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { API_URL } from '../../config';
 import axios from 'axios';
 
 // כתובת השרת שלנו
-const API_URL = 'http://localhost:5000/api';
+
 
 // 1. שליפת כל המוצרים (GET)
 export const fetchProductsAsync = createAsyncThunk(

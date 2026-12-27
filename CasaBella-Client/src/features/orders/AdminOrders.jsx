@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { API_URL } from '../../config';
 import axios from 'axios';
 import { 
   Container, Typography, Table, TableBody, TableCell, 
@@ -16,7 +17,7 @@ export default function AdminOrders() {
         const config = { headers: { 'x-auth-token': token } };
         
         // פנייה לראוט החדש של המנהל (GET /api/orders)
-        const { data } = await axios.get('http://localhost:5000/api/orders', config);
+        const { data } = await axios.get(`${API_URL}/orders`, config);
         setOrders(data);
       } catch (error) {
         console.error("שגיאה בשליפת הזמנות מנהל:", error);

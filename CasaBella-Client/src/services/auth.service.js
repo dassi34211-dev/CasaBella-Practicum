@@ -1,8 +1,9 @@
 // ייבוא ספריית axios שמאפשרת לנו לשלוח בקשות רשת (HTTP) מהדפדפן לשרת שלנו
 import axios from 'axios';
+import { API_URL } from '../config';
 
 // הגדרת הכתובת הבסיסית של השרת שלנו (לוקח ממשתני סביבה או משתמש ב-localhost כברירת מחדל)
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 
 // ייצוא פונקציה אסינכרונית בשם loginUser שמקבלת את פרטי המשתמש (אימייל וסיסמה מהטופס)
 export const loginUser = async (userData) => {

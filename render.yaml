@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: casabella
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix CasaBella-Server && npm ci --include=dev --prefix CasaBella-Client && npm run build --prefix CasaBella-Client
+    startCommand: npm start --prefix CasaBella-Server
+    healthCheckPath: /api/products
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AI_PROVIDER
+        value: mock
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false

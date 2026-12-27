@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { SERVER_URL } from '../../config';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom'; 
 import { fetchProductsAsync, deleteProductAsync } from './productSlice';
@@ -86,7 +87,7 @@ export default function ProductList() {
             <Box>
               <Box sx={{ position: 'relative', height: '220px', mb: 2 }}>
                 <img 
-                  src={`http://localhost:5000/${p.image}`} 
+                  src={`${SERVER_URL}/${p.image}`} 
                   alt={p.name} 
                   style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '20px' }} 
                 />

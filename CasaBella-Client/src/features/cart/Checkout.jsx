@@ -1,4 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux';
+import { API_URL } from '../../config';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import axios from 'axios';
@@ -41,7 +42,7 @@ export default function Checkout() {
       };
 
       // שולחים לשרת!
-      const response = await axios.post('http://localhost:5000/api/orders', orderData, config);
+      const response = await axios.post(`${API_URL}/orders`, orderData, config);
 
       if (response.status === 201) {
         alert(`תודה רבה ${data.fullName}! ההזמנה נשמרה במונגו בהצלחה! ✨`);

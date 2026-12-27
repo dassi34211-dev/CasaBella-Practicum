@@ -1,7 +1,8 @@
 import axios from 'axios';
+import { API_URL } from '../config';
 
 // אותה כתובת בסיס כמו ב-auth.service.js
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 
 // כתובת השרת לתמונות (בלי /api בסוף)
 export const IMAGE_BASE = API_URL.replace(/\/api\/?$/, '');

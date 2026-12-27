@@ -1,10 +1,11 @@
 // ייבוא הפונקציה שיוצרת פרוסת מידע (Slice) והפונקציה לפעולות אסינכרוניות (createAsyncThunk)
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { API_URL } from '../../config';
 // ייבוא אקסיוס כדי שנוכל לשלוח בקשות לשרת
 import axios from 'axios';
 
 // כתובת השרת שלנו
-const API_URL = 'http://localhost:5000/api';
+
 
 // פונקציית עזר לפיענוח הטוקן (לדעת אם המשתמש הוא מנהל)
 const decodeToken = (token) => {

@@ -1,7 +1,8 @@
 import axios from 'axios';
+import { API_URL as BASE_URL } from '../config';
 
 // מושך את הכתובת מהקובץ .env (http://localhost:5000/api)
-const API_URL = import.meta.env.VITE_API_URL + '/products';
+const API_URL = `${BASE_URL}/products`;
 
 // פונקציה לשליפת כל המפות מהנוד
 export const getAllProducts = async () => {

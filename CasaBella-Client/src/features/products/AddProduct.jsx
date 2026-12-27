@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { SERVER_URL } from '../../config';
 // ייבוא פונקציות מרידאקס כדי לדבר עם ה-Store הגלובלי של האפליקציה
 import { useDispatch, useSelector } from 'react-redux';
 // useParams: מושך נתונים מהכתובת (למשל ה-ID של המוצר). useNavigate: מנווט אותנו לעמוד אחר.
@@ -55,7 +56,7 @@ export default function AddProduct() {
       
       // אם למוצר כבר יש תמונה בשרת, ניצור לה קישור כדי להציג אותה בתצוגה המקדימה
       if (productToEdit.image) {
-        setPreview(`http://localhost:5000/${productToEdit.image}`);
+        setPreview(`${SERVER_URL}/${productToEdit.image}`);
       }
     }
   }, [isEdit, productToEdit, setValue]);
